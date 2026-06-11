@@ -1,0 +1,6 @@
+{
+  "name": "Prahlad Palace Gwalior",
+  "description": "Experience royal Gwalior hospitality at Prahlad Palace – a grand heritage hotel blending historic charm, luxury suites, and exquisite event banquets near Gwalior Fort.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

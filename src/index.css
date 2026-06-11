@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-navy: #040c3d;
+  --color-primary-navy-light: #1b2352;
+  --color-gold-royal: #755b00;
+  --color-gold-bright: #ffe08e;
+  --color-gold-medium: #ecc246;
+  --color-palace-bg: #fbf8fd;
+  --color-palace-surface: #f6f2f7;
+  --color-palace-card: rgba(4, 12, 61, 0.75);
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer utilities {
+  /* Ken Burns Carousel Keyframe Animations */
+  @keyframes kenburns {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.15) translate(-1.5%, -1.5%); }
+  }
+
+  .ken-burns {
+    animation: kenburns 14s ease-in-out infinite alternate;
+  }
+
+  /* Shimmering Gold Text Effect */
+  @keyframes gold-shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .shimmer-gold {
+    background: linear-gradient(90deg, #C9A227 0%, #FFE08E 30%, #FFE08E 75%, #C9A227 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gold-shimmer 4s linear infinite;
+  }
+
+  /* Pulse Ring for CTA actions */
+  @keyframes pulse-ring {
+    0% { transform: scale(0.85); opacity: 0.6; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+
+  .pulse-ring-green::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #25D366;
+    animation: pulse-ring 2s infinite;
+  }
+
+  /* Float effect */
+  @keyframes floating {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+  }
+
+  .float-anim {
+    animation: floating 3.5s ease-in-out infinite;
+  }
+
+  /* Frosted Glass Luxury Panel */
+  .glass-panel {
+    background: rgba(4, 12, 61, 0.75);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 224, 142, 0.25);
+  }
+
+  /* Transparent overlay blur for modal/menus */
+  .modal-overlay {
+    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Material Symbols Adjustments */
+.material-symbols-outlined {
+  font-weight: 300;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-outlined.fill {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Base custom resets */
+body {
+  background-color: var(--color-palace-bg);
+  color: #1b1b1f;
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-serif-title {
+  font-family: var(--font-serif);
+}
